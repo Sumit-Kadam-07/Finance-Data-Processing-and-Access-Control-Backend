@@ -1,0 +1,42 @@
+{
+  "name": "finance-data-processing-dashboard-backend",
+  "version": "1.0.0",
+  "description": "Production-like backend for finance data processing and access control dashboard",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "client:dev": "vite --config vite.config.js",
+    "build": "vite build --config vite.config.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "finance",
+    "rbac",
+    "jwt"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-validator": "^7.2.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^7.1.1",
+    "mongoose": "^8.5.1",
+    "morgan": "^1.10.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "vite": "^8.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

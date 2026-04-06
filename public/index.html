@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Finance data platform</p>
+          <h1>Simple control panel for your finance API</h1>
+          <p class="hero-copy">
+            Sign in, review records, create transactions as admin, and inspect summary analytics from one page.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="/api/docs" target="_blank" rel="noreferrer">Open API docs</a>
+          <button id="logoutBtn" class="ghost-button" type="button">Logout</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel auth-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Access</p>
+              <h2>Authentication</h2>
+            </div>
+            <span id="authStatus" class="status-pill">Signed out</span>
+          </div>
+
+          <div class="tab-row">
+            <button id="loginTab" class="tab-button active" type="button">Login</button>
+            <button id="registerTab" class="tab-button" type="button">Register</button>
+          </div>
+
+          <form id="loginForm" class="stack">
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="alice@example.com" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="Enter password" required />
+            </label>
+            <button class="primary-button" type="submit">Login</button>
+          </form>
+
+          <form id="registerForm" class="stack hidden">
+            <label>
+              <span>Name</span>
+              <input name="name" type="text" placeholder="Alice Smith" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="alice@example.com" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="Minimum 6 characters" required />
+            </label>
+            <label>
+              <span>Role</span>
+              <select name="role">
+                <option value="viewer">viewer</option>
+                <option value="analyst">analyst</option>
+                <option value="admin">admin</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Create account</button>
+          </form>
+
+          <div id="currentUserCard" class="user-card hidden"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Overview</p>
+              <h2>Summary</h2>
+            </div>
+            <button id="refreshSummaryBtn" class="ghost-button" type="button">Refresh</button>
+          </div>
+
+          <div class="summary-grid">
+            <article class="metric-card">
+              <span>Total income</span>
+              <strong id="totalIncome">Rs 0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Total expenses</span>
+              <strong id="totalExpenses">Rs 0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Net balance</span>
+              <strong id="netBalance">Rs 0</strong>
+            </article>
+          </div>
+
+          <div class="list-block">
+            <div>
+              <h3>Top categories</h3>
+              <p>Shows grouped totals from the dashboard endpoint.</p>
+            </div>
+            <div id="categoryTotals" class="data-list empty-state">Login as analyst or admin to load summary.</div>
+          </div>
+
+          <div class="list-block">
+            <div>
+              <h3>Recent transactions</h3>
+              <p>Last 10 transactions returned by the summary API.</p>
+            </div>
+            <div id="recentTransactions" class="data-list empty-state">No data loaded yet.</div>
+          </div>
+        </section>
+
+        <section class="panel filter-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Search</p>
+              <h2>Record Filters</h2>
+            </div>
+            <button id="loadRecordsBtn" class="ghost-button" type="button">Load records</button>
+          </div>
+
+          <form id="filtersForm" class="filter-grid">
+            <label>
+              <span>Type</span>
+              <select name="type">
+                <option value="">All</option>
+                <option value="income">income</option>
+                <option value="expense">expense</option>
+              </select>
+            </label>
+            <label>
+              <span>Category</span>
+              <input name="category" type="text" placeholder="salary" />
+            </label>
+            <label>
+              <span>Search</span>
+              <input name="search" type="text" placeholder="notes or category" />
+            </label>
+            <label>
+              <span>Start date</span>
+              <input name="startDate" type="date" />
+            </label>
+            <label>
+              <span>End date</span>
+              <input name="endDate" type="date" />
+            </label>
+            <label>
+              <span>Limit</span>
+              <input name="limit" type="number" min="1" max="100" value="10" />
+            </label>
+          </form>
+        </section>
+
+        <section id="createRecordPanel" class="panel hidden">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Admin</p>
+              <h2>Create Record</h2>
+            </div>
+          </div>
+
+          <form id="recordForm" class="filter-grid">
+            <label>
+              <span>Amount</span>
+              <input name="amount" type="number" min="0.01" step="0.01" placeholder="3500" required />
+            </label>
+            <label>
+              <span>Type</span>
+              <select name="type" required>
+                <option value="income">income</option>
+                <option value="expense">expense</option>
+              </select>
+            </label>
+            <label>
+              <span>Category</span>
+              <input name="category" type="text" placeholder="salary" required />
+            </label>
+            <label>
+              <span>Date</span>
+              <input name="date" type="date" required />
+            </label>
+            <label class="full-width">
+              <span>Notes</span>
+              <textarea name="notes" rows="3" placeholder="Optional note"></textarea>
+            </label>
+            <button class="primary-button full-width" type="submit">Create financial record</button>
+          </form>
+        </section>
+
+        <section class="panel full-span">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Records</p>
+              <h2>Transactions</h2>
+            </div>
+            <div id="paginationMeta" class="meta-text">Records will appear here after login.</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Notes</th>
+                  <th>Created by</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody">
+                <tr>
+                  <td colspan="6" class="empty-cell">No records loaded yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
